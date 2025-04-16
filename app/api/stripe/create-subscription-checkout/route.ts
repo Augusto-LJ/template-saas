@@ -23,6 +23,8 @@ export async function POST(req: NextRequest) {
 
     const metadata = {
         testeId,
+        price,
+        userId
     }
 
     try {
@@ -32,7 +34,6 @@ export async function POST(req: NextRequest) {
             payment_method_types: ["card"],
             success_url: `${req.headers.get("origin")}/success`,
             cancel_url: `${req.headers.get("origin")}/`,
-            ...(userEmail && {customer_email: userEmail}),
             metadata,
             customer: customerId
         });

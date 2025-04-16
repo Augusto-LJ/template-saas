@@ -1,6 +1,6 @@
-import stripe from "@/app/lib/stripe";
 import { auth } from "@/app/lib/auth";
 import { db } from "@/app/lib/firebase"
+import stripe from "@/app/lib/stripe";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
@@ -25,10 +25,10 @@ export async function POST(req: NextRequest) {
 
         const portalSession = await stripe.billingPortal.sessions.create({
             customer: customerId,
-            return_url: `${req.headers.get("origin")}/dashboard`
+            return_url: `${req.headers.get("origin")}/`
         });
 
-        return NextResponse.json({ url: portalSession.url}, { status: 200 });
+        return NextResponse.json({ url: portalSession.url});
 
     } catch (error) {
         console.error(error);
