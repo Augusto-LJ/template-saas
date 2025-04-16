@@ -1,6 +1,7 @@
 'use client';
 
 import { useStripe } from '@/app/hooks/useStripe';
+import useMercadoPago from '@/app/hooks/useMercadoPago';
 
 export default function Pagamentos() {
   const {
@@ -8,6 +9,8 @@ export default function Pagamentos() {
     createSubscriptionStripeCheckout,
     handleCreateStripePortal,
   } = useStripe();
+
+  const { createMercadoPagoCheckout } = useMercadoPago();
 
   return (
     <div className="flex flex-col gap-10 items-center justify-center h-screen">
@@ -23,6 +26,12 @@ export default function Pagamentos() {
       </button>
       <button className="border rounded-md px-1" onClick={handleCreateStripePortal}>
         Criar Portal de Pagamento
+      </button>
+      <button className="border rounded-md px-1" onClick={() => createMercadoPagoCheckout({
+        testeId: "123",
+        userEmail: "teste@gmail.com"
+      })}>
+        Criar Pagamento Mercado Pago
       </button>
     </div>
   );

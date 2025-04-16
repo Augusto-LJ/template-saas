@@ -1,0 +1,8 @@
+import { PaymentResponse } from "mercadopago/dist/clients/payment/commonTypes";
+
+export async function handleMercadoPagoPayment(paymentData: PaymentResponse) {
+  const metadata = paymentData.metadata;
+  const userEmail = metadata.user_mail;
+  const testeId = metadata.teste_id;
+  console.log("PAGAMENTO REALIZADO COM SUCESSO", { userEmail, testeId, paymentData })
+}
