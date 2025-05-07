@@ -43,14 +43,27 @@ Stripe is a payment processing platform and a financial infrastructure provider 
 
 ### Integration
 > Note: this is only an example using one payment method. To see others, check the repository
-1. Load the Stripe instance in the browser when de component is created (app/hooks/useStripe.ts)
-![image](https://github.com/user-attachments/assets/fa488ff7-7146-4ae0-ada9-74fcf6b5ff8a)
-2. In the same document, create the method to handle the payment (in this example, the single payment)
+1. Load the Stripe instance in the browser when de component is created (app/(project)/hooks/useStripe.ts)
+![image](https://github.com/user-attachments/assets/fa488ff7-7146-4ae0-ada9-74fcf6b5ff8a)<br>
+  1.1 The key "process.env.NEXT_PUBLIC_STRIPE_PUB_KEY" will be declared using an information from Stripe platform.
+3. In the same document, create the method to handle the payment (in this example, the single payment)
 ![image](https://github.com/user-attachments/assets/3adca097-7340-4340-97ba-11eca0b589bd)
-3. Create the method to send the request to Stripe (app/api/stripe/create-pay-checkout/route.ts)
+4. Create the method to send the request to Stripe (app/api/stripe/create-pay-checkout/route.ts)
 ![image](https://github.com/user-attachments/assets/34c34c90-8eae-4209-bfd1-e20496a146a4) <br>
-  3.1. The variable "const price = process.env.STRIPE_PRODUCT_PRICE_ID" uses a key located in the document ".env.local". This key is informed to Vercel when making the deploy
+  3.1. The key "process.env.STRIPE_PRODUCT_PRICE_ID" will be declared using an information from Stripe platform. <br>
   3.2. The variable "session" has the information about the payment (there is more to add there, check documentation)
+5. Create a screen where the payment button will be placed (app/(project)/pagamentos/page.tsx) and declare a const for "useStripe", to be able to use the stripe instance
+![image](https://github.com/user-attachments/assets/179e88e5-db54-4d4f-b4d1-e96b7242abe1)
+
+### About the keys
+- All the keys are stored in ".env.local". These key must be informed to Vercel before the deploy
+#### Publishable and secret keys:
+1. 
+
+#### Product price key:
+1.
+
+
 
 
 
